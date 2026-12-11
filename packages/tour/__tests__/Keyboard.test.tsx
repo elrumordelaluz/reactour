@@ -112,6 +112,44 @@ describe('Keyboard', () => {
     expect(setCurrentStep).toHaveBeenCalledWith(1)
   })
 
+  it('honors disableKeyboardNavigation toggled on without a step change', () => {
+    const setCurrentStep = vi.fn()
+    const setIsOpen = vi.fn()
+    const { rerender } = render(
+      <Keyboard
+        {...baseProps}
+        setCurrentStep={setCurrentStep}
+        setIsOpen={setIsOpen}
+      />
+    )
+    rerender(
+      <Keyboard
+        {...baseProps}
+        disableKeyboardNavigation
+        setCurrentStep={setCurrentStep}
+        setIsOpen={setIsOpen}
+      />
+    )
+    fireEvent.keyDown(window, { keyCode: 39 })
+    fireEvent.keyDown(window, { keyCode: 27 })
+    expect(setCurrentStep).not.toHaveBeenCalled()
+    expect(setIsOpen).not.toHaveBeenCalled()
+  })
+
+  it('honors disableKeyboardNavigation toggled off without a step change', () => {
+    const setCurrentStep = vi.fn()
+    const { rerender } = render(
+      <Keyboard
+        {...baseProps}
+        disableKeyboardNavigation
+        setCurrentStep={setCurrentStep}
+      />
+    )
+    rerender(<Keyboard {...baseProps} setCurrentStep={setCurrentStep} />)
+    fireEvent.keyDown(window, { keyCode: 39 })
+    expect(setCurrentStep).toHaveBeenCalledWith(1)
+  })
+
   it('delegates to a custom keyboardHandler with disabled-keys context', () => {
     const handler = vi.fn()
     const setCurrentStep = vi.fn()
