@@ -68,7 +68,17 @@ const Keyboard: React.FC<KeyboardProps> = ({
     return () => {
       window.removeEventListener('keydown', keyDownHandler)
     }
-  }, [disable, setCurrentStep, currentStep])
+  }, [
+    disable,
+    disableKeyboardNavigation,
+    setCurrentStep,
+    currentStep,
+    setIsOpen,
+    stepsLength,
+    rtl,
+    clickProps,
+    keyboardHandler,
+  ])
 
   return null
 }
